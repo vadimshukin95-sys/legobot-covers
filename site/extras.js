@@ -215,14 +215,15 @@
   }
 
   /* Карточка набора: «Этот набор» против «Вся коллекция» (вариант Б, согласован 01.12.2026).
-     n — моделей в наборе; tag — подпись над заголовком; h1 — заголовок; no — номер набора для кнопки;
+     n — моделей в наборе; h1 — заголовок (Тильда берёт его же в корзину и заказ, поэтому номер набора в нём обязателен);
+     no — номер набора для кнопки;
      c — коллекция: [ссылка, моделей, подпись, цена]. Цену набора берём со страницы. */
   var SET = {
-    '935571797982': { n: 24, no: '№20', tag: 'WeDo 2.0 · набор №20', h1: 'Инструкции WeDo 2.0: дракон, рыцарь, трактор и ещё 21 модель',
+    '935571797982': { n: 24, no: '№20', h1: 'Инструкции WeDo 2.0 №20: дракон, рыцарь, трактор и ещё 21 модель',
       c: ['/kompl/tproduct/4598312901-322365895312-instruktsii-461-proekt-wedo-20', 461, 'WeDo 2.0', 2000] },
-    '917311354782': { n: 17, no: '№15', tag: 'EV3 45544 · набор №15', h1: 'Инструкции EV3: робот-самурай, лодка-дракон, механическая лягушка и ещё 14 моделей',
+    '917311354782': { n: 17, no: '№15', h1: 'Инструкции EV3 №15: робот-самурай, лодка-дракон, механическая лягушка и ещё 14 моделей',
       c: ['/kompl/tproduct/4598312901-876933129942-nabor-instruktsii-163-proekta-lego-ev3', 163, 'EV3', 2000] },
-    '714092548482': { n: 19, no: '№22', tag: 'SPIKE Prime · набор №22', h1: 'Инструкции SPIKE Prime: тираннозавр, бронтозавр, сумо и ещё 16 моделей',
+    '714092548482': { n: 19, no: '№22', h1: 'Инструкции SPIKE Prime №22: тираннозавр, бронтозавр, сумо и ещё 16 моделей',
       c: ['/kompl/tproduct/4598312901-249910245182-instruktsii-272-proekta-spike-prime', 272, 'SPIKE Prime', 2000] }
   };
   function rub(x) { return money(Math.round(x)) + '\u00a0₽'; }
@@ -239,7 +240,7 @@
       '<span class="lb-set__p">' + rub(price) + '</span>' +
       '<span class="lb-set__u">≈\u00a0' + rub(per) + ' за модель</span></div>' +
       '<a class="lb-set__c lb-set__all" href="' + d.c[0] + '">' +
-      (x >= 2 ? '<span class="lb-set__b">ВЫГОДНЕЕ В ' + x + ' РАЗ</span>' : '') +
+      (x >= 2 ? '<span class="lb-set__b">ВЫГОДНЕЕ В ' + x + ' ' + plural(x, ['РАЗ', 'РАЗА', 'РАЗ']) + '</span>' : '') +
       '<span class="lb-set__k">Вся коллекция</span>' +
       '<span class="lb-set__n">' + d.c[1] + ' ' + plural(d.c[1], M) + ' ' + d.c[2] + '</span>' +
       '<span class="lb-set__p">' + rub(d.c[3]) + '</span>' +
@@ -256,8 +257,6 @@
     if (!info.classList.contains('lb-set-on')) info.classList.add('lb-set-on');
     var h1 = info.querySelector('.js-product-name');
     if (h1 && h1.textContent !== d.h1) h1.textContent = d.h1;
-    var tag = info.querySelector('.lb-ptag');
-    if (tag && tag.textContent !== d.tag) tag.textContent = d.tag;
     var bt = w.querySelector('.js-catalog-prod-popup-buy-btn-txt, .js-store-prod-popup-buy-btn-txt');
     var txt = 'Купить набор ' + d.no + ' за ' + rub(price);
     if (bt && /^Купить/.test(bt.textContent.trim()) && bt.textContent !== txt) bt.textContent = txt;
