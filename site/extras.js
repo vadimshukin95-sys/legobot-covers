@@ -64,7 +64,7 @@
       '.lb-ptrust .lb-ptrust__g a:hover{text-decoration-color:currentColor!important}' +
       '.lb-free__card.lb-hit{outline:3px solid #4bae2e;outline-offset:5px;animation:lbHit 1.4s ease-out 2}' +
       '@media (max-width:560px){.lb-free__card.lb-hit{outline-offset:2px}}' +
-      '.lb-set-on .t-catalog__prod-popup__price-wrapper,.lb-set-on .t-store__prod-popup__price-wrapper,.lb-set-on .lb-ppl{display:none!important}' +
+      'html.lb-v2 .lb-set-on :is(.t-catalog__prod-popup__price-wrapper,.t-store__prod-popup__price-wrapper),html.lb-v2 .lb-set-on .lb-ppl{display:none!important}' +
       '.lb-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px;margin:6px 0 18px}' +
       '.lb-set__c{position:relative;display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:2px solid #F59F00;border-radius:16px;background:#FFF9EC;color:#1F2421;font-family:Nunito,Arial,sans-serif}' +
       '.lb-set__k{font:800 13px/1.3 Nunito,Arial,sans-serif;color:#8A5A00}' +
