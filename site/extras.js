@@ -1,4 +1,4 @@
-/* LEGObot: доп. скрипт сайта (01.12.2026, версия 2.4).
+/* LEGObot: доп. скрипт сайта (09.12.2026, версия 2.5: порядок блоков учитывает .lb-flead из free-lesson.js).
    1) Ссылка «Оплата по счёту для школ и организаций» (/dlya-organizatsiy) в карточке товара и в подвале.
    2) Цель VK Рекламы «lb_order» (пиксель 3803867): оформление заказа в корзине Тильды.
    3) Карточка товара: цена за занятие/проект под ценой, точная ссылка на бесплатный образец,
@@ -267,7 +267,7 @@
     var w = info.querySelector(BTNW);
     if (!w) return;
     var prev = w;
-    [info.querySelector('.lb-orgnote-wrap'), info.querySelector('.lb-ptrust'), info.querySelector('.lb-xs')].forEach(function (el) {
+    [info.querySelector('.lb-orgnote-wrap'), info.querySelector('.lb-ptrust'), info.querySelector('.lb-flead'), info.querySelector('.lb-xs')].forEach(function (el) {
       if (!el) return;
       if (prev.nextElementSibling !== el) prev.parentNode.insertBefore(el, prev.nextSibling);
       prev = el;
