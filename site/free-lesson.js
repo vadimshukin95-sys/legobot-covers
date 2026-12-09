@@ -4,7 +4,8 @@
       блок «Сначала проверьте на своём классе» с кнопкой. Кнопка открывает окно с формой.
    2) Почта уходит через форму подписки служебной страницы /lead-form (те же сервисы приёма данных, что на /free:
       вебхук скрипта выдачи, Tilda CRM, Telegram) — страница грузится в невидимом iframe того же сайта.
-      Скрытые поля: gift=ld-mi | ld-scratch | ld-kompl, nabor (для комплектов), rassylka=yes|no.
+      Скрытые поля (объявлены в форме на /lead-form, иначе Тильда их не передаёт): gift=ld-mi | ld-scratch | ld-kompl,
+      nabor (для комплектов), rassylka=yes|no.
    3) /free, форма «Ёлки»: галочка «Прислать подарок к первому заказу…» → скрытое поле rassylka в форме подписки.
    Включение: атрибут data-lbfl="1" у тега script в head. Без него — только для проверки: ?lbfl=1 к адресу.
    Откат: удалить строку со скриптом из head и опубликовать все страницы. */
@@ -310,10 +311,11 @@
     f.addEventListener('submit', function () {
       var tf = document.getElementById('form3897400801');
       if (!tf) return;
-      var h = tf.querySelector('input[name="rassylka"]');
-      if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'rassylka'; tf.appendChild(h); }
+      /* поле rassylka объявлено в форме (скрытое поле Тильды); если его нет — добавляем своё и убираем после отправки */
+      var h = tf.querySelector('input[name="rassylka"]'), own = false;
+      if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'rassylka'; tf.appendChild(h); own = true; }
       h.value = lab.querySelector('input').checked ? 'yes' : 'no';
-      setTimeout(function () { try { h.parentNode && h.parentNode.removeChild(h); } catch (e) {} }, 25000);
+      setTimeout(function () { try { if (own) { h.parentNode && h.parentNode.removeChild(h); } else { h.value = ''; } } catch (e) {} }, 25000);
     }, true);
   }
 
